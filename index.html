@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Birlikte İzle · İndir</title>
 <meta name="description" content="Uzaktan birlikte film izleme uygulaması. Windows ve Mac için indir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Birlikte İzle: uzaktan film gecesi">
+<meta property="og:description" content="Uzaktaki sevdiğinle aynı filmi aynı anda izle, bir yandan konuş. Windows ve Mac için ücretsiz.">
+<meta property="og:url" content="https://jardeux.github.io/birlikte-izle-indir/">
+<meta property="og:image" content="https://jardeux.github.io/birlikte-izle-indir/medya/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <style>
   :root {
@@ -72,6 +80,22 @@
   .invite p { margin: 0 0 16px; color: var(--muted); }
   .invite .meta { margin: 14px 0 0; }
 
+  .show { width: min(1040px, calc(100vw - 44px)); margin: 54px 0 0 50%; transform: translateX(-50%); }
+  .show figure { margin: 0; }
+  .video { position: relative; }
+  .video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); }
+  .video button {
+    position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(11, 11, 16, .75); color: var(--text); cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .video button svg { width: 16px; height: 16px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .shots figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .shots b { color: var(--text); }
+  .show .meta { text-align: center; margin: 14px 0 0; font-size: 13px; }
+
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 54px 0 0; }
   .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .feature b { display: block; margin-bottom: 4px; }
@@ -110,7 +134,9 @@
   @media (max-width: 640px) {
     main { padding-top: 40px; }
     h1 { font-size: 34px; }
-    .features { grid-template-columns: 1fr; }
+    .features, .shots { grid-template-columns: 1fr; }
+    .video { max-width: 420px; margin: 0 auto; }
+    .video video { aspect-ratio: 9 / 16; }
     .btn { width: 100%; }
   }
 </style>
@@ -138,6 +164,23 @@
       <div class="meta" id="meta">Ücretsiz · Windows 10/11 ve macOS 12+</div>
       <div class="others" id="others"></div>
     </div>
+  </div>
+
+  <div class="show">
+    <div class="video">
+      <video id="demo" src="medya/tanitim.mp4" poster="medya/kapak.jpg" muted loop playsinline preload="metadata"
+        aria-label="Tanıtım videosu: iki kişi aynı filmi izliyor. Biri filmi durdurunca diğerinde de duruyor, tepkiler iki ekranda uçuşuyor, sohbet filmin üstünde görünüyor."></video>
+      <button id="demo-toggle" type="button" aria-label="Videoyu oynat"></button>
+    </div>
+    <div class="shots">
+      <figure><a href="medya/giris.webp"><img src="medya/giris.webp" width="1400" height="785" loading="lazy" alt="Giriş ekranı: oda oluştur veya odaya katıl"></a>
+        <figcaption><b>Oda aç, linki gönder.</b> Hesap açmak yok.</figcaption></figure>
+      <figure><a href="medya/izleyici.webp"><img src="medya/izleyici.webp" width="1400" height="785" loading="lazy" alt="İzleyicinin ekranı: tam ekran film, karşı tarafın kamerası, durdurma ve sarma düğmeleri, tepkiler"></a>
+        <figcaption><b>Kumanda ikinizde.</b> İzleyen de durdurur, sarar, tepki gönderir.</figcaption></figure>
+      <figure><a href="medya/panel.webp"><img src="medya/panel.webp" width="1400" height="785" loading="lazy" alt="Filmi açanın ekranı: film tam ekrandayken sağda görüşme ve yayın paneli"></a>
+        <figcaption><b>Film tam ekranken de yanında.</b> Görüşme ve ayarlar sağdaki panelde.</figcaption></figure>
+    </div>
+    <p class="meta">Görüntüler uygulamanın kendisinden. Film ve karakterler bu tanıtım için çizildi.</p>
   </div>
 
   <div class="features">
@@ -280,6 +323,25 @@
   }
   addEventListener('hashchange', showInvite);
   showInvite();
+
+  // Tanıtım videosu: telefonda dikey sürüm; "hareketi azalt" açıksa kendiliğinden başlamaz.
+  const demo = document.getElementById('demo');
+  const toggle = document.getElementById('demo-toggle');
+  if (matchMedia('(max-width: 640px)').matches) {
+    demo.poster = 'medya/kapak-dikey.jpg';
+    demo.src = 'medya/tanitim-dikey.mp4';
+  }
+  function showToggle() {
+    toggle.setAttribute('aria-label', demo.paused ? 'Videoyu oynat' : 'Videoyu durdur');
+    toggle.innerHTML = demo.paused
+      ? '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>'
+      : '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+  }
+  demo.addEventListener('play', showToggle);
+  demo.addEventListener('pause', showToggle);
+  toggle.addEventListener('click', () => (demo.paused ? demo.play() : demo.pause()));
+  showToggle();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) demo.play().catch(() => {});
 
   // Kurulum sekmeleri
   function showTab(which) {
