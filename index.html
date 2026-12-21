@@ -64,6 +64,14 @@
   }
   .ghost:hover { border-color: #3a3a4a; }
 
+  .invite {
+    background: var(--panel); border: 1px solid var(--accent1); border-radius: 16px;
+    padding: 22px; margin-bottom: 44px; text-align: center;
+  }
+  .invite h2 { margin-bottom: 6px; }
+  .invite p { margin: 0 0 16px; color: var(--muted); }
+  .invite .meta { margin: 14px 0 0; }
+
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 54px 0 0; }
   .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .feature b { display: block; margin-bottom: 4px; }
@@ -109,6 +117,14 @@
 </head>
 <body>
 <main>
+  <!-- Davet linkiyle gelindiyse (#oda=KOD veya #gece=...) doldurulur. -->
+  <div class="invite" id="invite" hidden>
+    <h2 id="invite-title"></h2>
+    <p id="invite-text"></p>
+    <a class="btn" id="invite-open" href="#">Uygulamada aç</a>
+    <p class="meta" id="invite-help"></p>
+  </div>
+
   <div class="hero">
     <img src="icon.png" alt="">
     <h1>Birlikte İzle</h1>
@@ -144,7 +160,7 @@
         <li><b>Kurulumu bitir.</b>
           <p>Masaüstündeki <b>Birlikte İzle</b> simgesiyle aç. Mikrofon ve kamera izni sorulursa izin ver.</p></li>
         <li><b>Odaya katıl.</b>
-          <p><b>Odaya Katıl</b>'a bas, karşı tarafın verdiği 6 harfli kodu yaz.</p></li>
+          <p>Gelen davet linkine tıkla ya da 6 harfli kodu yaz. Karşı taraf kabul edince görüşme başlar.</p></li>
       </ol>
     </div>
 
@@ -156,11 +172,12 @@
           <p>Uygulamayı aç; "Apple doğrulayamadı" uyarısında <b>Bitti</b>'ye bas. Sonra <b>Sistem Ayarları › Gizlilik ve Güvenlik</b>'e gir,
             en alttaki <b>Yine de Aç</b>'a bas ve parolanı gir. Uygulama imzasız olduğu için bu uyarı normal, yalnızca bir kez gerekir.</p></li>
         <li><b>Oda aç ya da katıl.</b>
-          <p>Mikrofon ve kamera izni sorulursa izin ver. <b>Oda Oluştur</b>'a basıp çıkan kodu karşı tarafa gönder.</p></li>
+          <p>Mikrofon ve kamera izni sorulursa izin ver. <b>Oda Oluştur</b>'a bas, davet linkini karşı tarafa gönder.</p></li>
       </ol>
     </div>
 
-    <p class="note"><b>İlk bağlantı 1 dakika kadar sürebilir:</b> ücretsiz sunucu bir süre kullanılmazsa uyuyor, ilk girişte uyanıyor. Kulaklık takmak yankıyı önler.</p>
+    <p class="note"><b>İlk bağlantı 1 dakika kadar sürebilir:</b> sonrakiler hemen açılır. Kulaklık takmak yankıyı önler.
+      Uygulama yeni sürüm çıkınca haber verir ve kendini günceller.</p>
   </section>
 
   <section>
@@ -179,7 +196,7 @@
     </div>
   </section>
 
-  <footer>Birlikte İzle · <span id="version">v0.1.0</span></footer>
+  <footer>Birlikte İzle · <span id="version"></span> · <a href="gizlilik.html">Gizlilik</a></footer>
 </main>
 
 <script>
@@ -235,6 +252,34 @@
     others.appendChild(a);
   }
   document.getElementById('ext-link').href = base + FILES.ext.name;
+
+  // Davet linki. Bilgi "#" sonrasında durduğu için bu sayfanın sunucusuna gönderilmez.
+  function showInvite() {
+    const box = document.getElementById('invite');
+    const set = (id, text) => (document.getElementById(id).textContent = text);
+    const q = new URLSearchParams(location.hash.slice(1));
+    const code = (q.get('oda') || '').toUpperCase();
+    const at = new Date(Number(q.get('gece')) * 1000);
+    box.hidden = true;
+    if (/^[A-Z0-9]{6}$/.test(code)) {
+      set('invite-title', 'Film izlemeye davet edildin');
+      set('invite-text', `Oda kodu: ${code}`);
+    } else if (q.get('gece') && at.getTime() > 1577836800000 && at.getTime() < 4102444800000) {
+      const film = (q.get('film') || '').slice(0, 120);
+      const when = at.toLocaleString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+      set('invite-title', film ? `Film gecesi: ${film}` : 'Film gecesine davetlisin');
+      set('invite-text', `${when} (senin saatinle)`);
+    } else return;
+    const open = document.getElementById('invite-open');
+    open.href = `birlikteizle://ac?${q.toString()}`;
+    open.hidden = !os;
+    set('invite-help', os
+      ? 'Düğme bir şey yapmıyorsa uygulama kurulu değil veya eski: aşağıdan indir, kur, sonra bu linke yeniden tıkla.'
+      : 'Uygulama bilgisayarda çalışır. Bu linki bilgisayarından aç.');
+    box.hidden = false;
+  }
+  addEventListener('hashchange', showInvite);
+  showInvite();
 
   // Kurulum sekmeleri
   function showTab(which) {

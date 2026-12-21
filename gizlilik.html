@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birlikte İzle · Gizlilik</title>
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #0b0b10;
+    --panel: #15151d;
+    --line: #262633;
+    --text: #f3f1f6;
+    --muted: #a19fb0;
+    --accent1: #ff5c7a;
+    --accent2: #ff9a5c;
+    --ok: #5fd68a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -30vh -20vw auto;
+    height: 80vh;
+    background: radial-gradient(closest-side, rgba(255, 92, 122, .22), transparent 70%),
+                radial-gradient(closest-side at 70% 40%, rgba(255, 154, 92, .14), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
+  a { color: inherit; }
+
+
+  h1 { font-size: 34px; line-height: 1.15; margin: 18px 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 34px 0 8px; }
+  p, li { color: var(--muted); }
+  b { color: var(--text); }
+  ul { padding-left: 20px; }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">← Birlikte İzle</a>
+  <h1>Gizlilik</h1>
+  <p>Kısaca: hesap yok, reklam yok, kullanım takibi yok. Görüntün ve sesin kaydedilmez.</p>
+
+  <h2>Görüntü, ses ve film</h2>
+  <ul>
+    <li><b>İki bilgisayar arasında şifreli gider.</b> Mikrofon, kamera ve film yayını doğrudan karşı tarafa ulaşır.
+      İki ağ doğrudan bağlanamazsa şifreli veri bir aktarma sunucusundan (Cloudflare) geçebilir; bu sunucu içeriği göremez.</li>
+    <li><b>Karşı taraf IP adresini öğrenebilir.</b> Doğrudan bağlantı böyle çalışır. Yalnızca tanıdığın kişileri odana al.</li>
+    <li><b>Yalnızca seçtiğin yayınlanır.</b> Film sekmesi veya seçtiğin pencere gider; mikrofon ve kamera düğmeleri sendedir.</li>
+  </ul>
+
+  <h2>Sunucumuzdan geçenler</h2>
+  <ul>
+    <li><b>Oda kodu, adın, sohbet mesajları, tepkiler, oynat/durdur komutları, filmin adı ve film gecesi planı</b> karşı tarafa
+      iletilmek üzere sunucudan geçer. Yolda şifrelidir (TLS) ama sunucuda uçtan uca şifreli değildir. Sunucu bunları saklamaz.</li>
+    <li><b>Kısa süreli teknik kayıt:</b> sunucu günlüğünde odanın açılma ve kapanma saati ile oda kodu görünür. IP adresin,
+      kötüye kullanımı önlemek için kısa süre bellekte sayılır. Sunucuyu barındıran Render da kendi bağlantı kayıtlarını tutabilir.</li>
+  </ul>
+
+  <h2>Bilgisayarında duranlar</h2>
+  <ul>
+    <li>Adın, ayarların, "Birlikte izlediklerimiz" listesi ve film gecesi planı.</li>
+    <li>Uygulama içindeki tarayıcının çerezleri ve oturumları. Bunlar bize gönderilmez.</li>
+  </ul>
+
+  <h2>Uygulamanın bağlandığı diğer hizmetler</h2>
+  <ul>
+    <li><b>GitHub:</b> yeni sürüm var mı diye bakmak, güncellemeyi ve reklam engelleme listesini indirmek için.</li>
+    <li><b>Cloudflare ve Google:</b> bağlantı kurarken ağ adresini öğrenmek (STUN) ve uygulama içindeki tarayıcıda site adlarını
+      şifreli sorgulamak (DNS) için.</li>
+    <li><b>DuckDuckGo:</b> adres çubuğuna site adresi yerine bir arama yazarsan.</li>
+    <li><b>Açtığın siteler</b> kendi gizlilik kurallarını uygular.</li>
+  </ul>
+
+  <h2>Sorun bildirimi</h2>
+  <p>Hata bilgisi kendiliğinden gönderilmez. "Sorun bildir"de gidecek metnin tamamını görürsün ve yalnızca <b>Gönder</b>'e basarsan
+    gönderilir: yazdığın not, uygulama sürümü, işletim sistemi türü ve teknik hata ayrıntısı.</p>
+
+  <h2>Chrome eklentisi</h2>
+  <p>Yalnızca senin başlattığın sekmedeki videonun oynatma durumunu (oynuyor mu, kaçıncı saniyede, hız) ve sayfanın başlığını odandaki diğer eklentiye
+    iletir. Görüntü veya ses almaz.</p>
+
+  <h2>Silmek ve sormak</h2>
+  <p>İzlenenleri listeden, planı uygulamadan silebilirsin. Sorularını
+    <a href="https://github.com/jardeux/birlikte-izle-indir/issues">GitHub sayfamızdan</a> yazabilirsin; orası herkese açıktır, kişisel bilgi yazma.</p>
+  <p>Son güncelleme: 21 Aralık 2026</p>
+</main>
+</body>
+</html>
